@@ -58,8 +58,8 @@ svg { display: block; }
 .landing { position: relative; isolation: isolate; display: flex; min-height: 100vh; padding-top: var(--header-height); overflow: hidden; flex-direction: column; background: linear-gradient(90deg, rgb(2 36 73 / 30%) 0%, transparent 58%), linear-gradient(180deg, rgb(1 28 60 / 8%), rgb(1 30 62 / 20%)), url("./assets/ocean-background.png") center / cover no-repeat; }
 .landing::after { position: absolute; z-index: -1; right: 0; bottom: -1px; left: 0; height: 80px; content: ""; background: linear-gradient(to bottom, transparent, rgb(4 43 79 / 78%)); }
 .hero-layout { position: relative; z-index: 2; display: grid; width: min(100%, 1720px); min-height: 550px; padding: clamp(32px, 4vw, 60px) clamp(28px, 3.5vw, 60px) 16px; margin: 0 auto; flex: 1 1 auto; grid-template: "mascot heading visual" auto "mascot description visual" auto "mascot actions visual" 1fr / minmax(210px, .62fr) minmax(400px, 1.1fr) minmax(360px, 1.05fr); column-gap: clamp(16px, 2vw, 34px); row-gap: clamp(16px, 1.6vw, 26px); }
-.hero-mascot { display: flex; min-width: 0; grid-area: mascot; align-self: end; align-items: flex-end; justify-content: center; }
-.hero-mascot img { display: block; width: min(100%, 430px); height: auto; max-height: 550px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 18px 24px rgb(0 19 43 / 22%)); user-select: none; }
+.hero-mascot { display: flex; min-width: 0; grid-area: mascot; align-self: center; align-items: center; justify-content: center; }
+.hero-mascot img { display: block; width: min(100%, 430px); height: auto; max-height: 550px; object-fit: contain; object-position: center; filter: drop-shadow(0 18px 24px rgb(0 19 43 / 22%)); user-select: none; }
 .hero-heading { grid-area: heading; align-self: end; }
 .hero-heading h1 { max-width: 760px; margin: 0; color: #fff; font-size: clamp(3rem, 3.6vw, 4.25rem); font-weight: 790; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
 .hero-heading h1 span { display: block; }
