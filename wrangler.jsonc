@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "albi-web",
+  "account_id": "6f568dc9ac20f975ed01b670a6a6a190",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

@@ -54,6 +54,20 @@ svg { display: block; }
 .primary-nav a:hover::after, .primary-nav a:focus-visible::after, .primary-nav a.is-active::after, .sign-in-link:hover::after, .sign-in-link:focus-visible::after { transform: scaleX(1); }
 .header-cta { display: inline-flex; min-height: 52px; padding: 0 28px; align-items: center; justify-content: center; border-radius: 999px; color: #073663; background: var(--yellow); box-shadow: 0 7px 24px rgb(0 21 48 / 18%); font-size: clamp(.92rem, 1.15vw, 1.1rem); font-weight: 760; white-space: nowrap; }
 .menu-toggle { display: none; }
+.contact-nav { display: flex; margin-left: auto; align-items: center; }
+
+.contact-page { display: grid; min-height: 100vh; padding: calc(var(--header-height) + clamp(48px, 9vh, 104px)) 24px 64px; place-items: center; background: linear-gradient(145deg, #062e5c 0%, #0b568d 48%, #03264e 100%); }
+.contact-card { width: min(100%, 760px); padding: clamp(30px, 6vw, 72px); border: 1px solid rgb(184 225 255 / 28%); border-radius: 32px; background: linear-gradient(145deg, rgb(18 98 154 / 64%), rgb(3 42 79 / 86%)); box-shadow: 0 24px 70px rgb(0 17 38 / 34%), inset 0 1px 0 rgb(255 255 255 / 12%); }
+.contact-card h1 { max-width: 12ch; margin: 0 0 22px; font-size: clamp(2.7rem, 6vw, 5.5rem); font-weight: 790; letter-spacing: -.05em; line-height: .96; }
+.contact-lede { max-width: 60ch; margin: 0; color: rgb(255 255 255 / 84%); font-size: clamp(1rem, 1.7vw, 1.22rem); line-height: 1.55; }
+.contact-details { display: grid; margin: 34px 0 0; gap: 14px; }
+.contact-details > div { display: grid; padding: 16px 0; border-top: 1px solid rgb(255 255 255 / 16%); grid-template-columns: minmax(110px, .35fr) minmax(0, 1fr); gap: 22px; }
+.contact-details dt { color: var(--yellow); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.contact-details dd { margin: 0; color: #fff; font-size: 1.06rem; font-weight: 650; }
+.contact-details a, .contact-canonical a { color: var(--yellow); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.contact-actions { display: flex; margin-top: 30px; flex-wrap: wrap; gap: 12px; }
+.contact-actions .action-button { min-height: 58px; font-size: 1rem; }
+.contact-canonical { margin: 28px 0 0; color: rgb(255 255 255 / 70%); font-size: .86rem; line-height: 1.5; overflow-wrap: anywhere; }
 
 .landing { position: relative; isolation: isolate; display: flex; min-height: 100vh; padding-top: var(--header-height); overflow: hidden; flex-direction: column; background: linear-gradient(90deg, rgb(2 36 73 / 30%) 0%, transparent 58%), linear-gradient(180deg, rgb(1 28 60 / 8%), rgb(1 30 62 / 20%)), url("./assets/ocean-background.png") center / cover no-repeat; }
 .landing::after { position: absolute; z-index: -1; right: 0; bottom: -1px; left: 0; height: 80px; content: ""; background: linear-gradient(to bottom, transparent, rgb(4 43 79 / 78%)); }
@@ -273,6 +287,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
   .brand-word { font-size: clamp(2.1rem, 10vw, 2.45rem); }
   .menu-toggle { width: 46px; height: 42px; }
   .nav-panel { right: 18px; width: min(340px, calc(100vw - 36px)); max-height: calc(100svh - var(--header-height) - 20px); overflow-y: auto; }
+  .contact-page { padding-right: 16px; padding-left: 16px; }
+  .contact-card { padding: 28px 20px; border-radius: 24px; }
+  .contact-details > div { display: block; }
+  .contact-details dd { margin-top: 7px; font-size: .98rem; }
+  .contact-actions { align-items: stretch; flex-direction: column; }
+  .contact-actions .action-button { width: 100%; }
   .landing { background-position: 78% center; }
   .hero-layout { padding: 22px 16px 18px; grid-template-areas: "heading" "description" "mascot" "actions"; row-gap: 14px; }
   .hero-heading h1 { font-size: clamp(2.15rem, 9vw, 3rem); line-height: 1.02; }

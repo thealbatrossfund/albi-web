@@ -8,12 +8,14 @@ import petFoodImage from './assets/pet-food.png'
 import heroMascot from './assets/mascots/albi_hero.png'
 import howMascot from './assets/mascots/albi_howitworks.png'
 import faqMascot from './assets/mascots/albi_faqs.png'
+import { CONTACT_EMAIL, CONTACT_PAGE_COPY, CONTACT_URL, isContactPath } from './contact.js'
 
 const navItems = [
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Community', href: '#community' },
   { label: 'About', href: '#about' },
   { label: 'FAQs', href: '#faqs' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 const categoryItems = [
@@ -90,6 +92,44 @@ function SceneLayers({ type }) {
   )
 }
 
+function ContactPage() {
+  return (
+    <div className="site-shell contact-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <header className="site-header">
+        <a className="brand-link" href="/"><Brand /></a>
+        <nav className="contact-nav" aria-label="Contact page navigation">
+          <a className="header-cta" href="/">Return to ALBi</a>
+        </nav>
+      </header>
+      <main id="main-content">
+        <section className="contact-page" aria-labelledby="contact-title">
+          <div className="contact-card">
+            <p className="eyebrow">Contact {CONTACT_PAGE_COPY.project}</p>
+            <h1 id="contact-title">We&apos;re here to help.</h1>
+            <p className="contact-lede">
+              For questions about ALBi, the news feed, or the ALBi project, contact the developer
+              directly. This page is public and does not require an account.
+            </p>
+            <dl className="contact-details">
+              <div><dt>Developer</dt><dd>{CONTACT_PAGE_COPY.developer}</dd></div>
+              <div><dt>Project</dt><dd>{CONTACT_PAGE_COPY.project} · {CONTACT_PAGE_COPY.organization}</dd></div>
+              <div><dt>Email</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
+            </dl>
+            <div className="contact-actions">
+              <a className="action-button action-primary" href={`mailto:${CONTACT_EMAIL}`}>Email {CONTACT_EMAIL}</a>
+              <a className="action-button action-secondary" href="/">Return to ALBi</a>
+            </div>
+            <p className="contact-canonical">
+              Official contact URL: <a href={CONTACT_URL}>{CONTACT_URL}</a>
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  )
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
@@ -139,6 +179,11 @@ function App() {
     scrollToTarget(href)
   }
 
+  const handleNavClick = (event, href) => {
+    if (href.startsWith('#')) handleAnchorClick(event, href)
+    else setMenuOpen(false)
+  }
+
   const handlePlaceholderAction = (event) => {
     event.preventDefault()
     setMenuOpen(false)
@@ -165,7 +210,10 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const sections = navItems.map(({ href }) => document.querySelector(href)).filter(Boolean)
+    const sections = navItems
+      .filter(({ href }) => href.startsWith('#'))
+      .map(({ href }) => document.querySelector(href))
+      .filter(Boolean)
     const updateActive = () => {
       const line = (document.querySelector('.site-header')?.offsetHeight ?? 80) + window.innerHeight * 0.25
       let current = ''
@@ -254,6 +302,8 @@ function App() {
     return () => window.removeEventListener('resize', alignActiveCard)
   }, [activeStep])
 
+  if (isContactPath(window.location.pathname)) return <ContactPage />
+
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -262,7 +312,11 @@ function App() {
         <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-controls="primary-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((isOpen) => !isOpen)}><span /><span /><span /></button>
         <div className="nav-panel" id="primary-menu" data-open={menuOpen ? 'true' : 'false'}>
           <nav className="primary-nav" aria-label="Primary navigation">
-            {navItems.map((item) => <a key={item.label} href={item.href} className={activeSection === item.href.slice(1) ? 'is-active' : ''} aria-current={activeSection === item.href.slice(1) ? 'location' : undefined} onClick={(event) => handleAnchorClick(event, item.href)}>{item.label}</a>)}
+            {navItems.map((item) => {
+              const isSectionLink = item.href.startsWith('#')
+              const isActive = isSectionLink && activeSection === item.href.slice(1)
+              return <a key={item.label} href={item.href} className={isActive ? 'is-active' : ''} aria-current={isActive ? 'location' : undefined} onClick={(event) => handleNavClick(event, item.href)}>{item.label}</a>
+            })}
           </nav>
           <div className="account-actions"><a className="sign-in-link" href="#sign-in" onClick={handlePlaceholderAction}>Sign In</a><a className="header-cta" href="#get-started" onClick={handlePlaceholderAction}>Get Started</a></div>
         </div>
