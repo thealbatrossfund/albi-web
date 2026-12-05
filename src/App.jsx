@@ -8,7 +8,7 @@ import petFoodImage from './assets/pet-food.png'
 import heroMascot from './assets/mascots/albi_hero.png'
 import howMascot from './assets/mascots/albi_howitworks.png'
 import faqMascot from './assets/mascots/albi_faqs.png'
-import { CONTACT_EMAIL, CONTACT_PAGE_COPY, CONTACT_URL, isContactPath } from './contact.js'
+import { CONTACT_EMAIL, CONTACT_PAGE_COPY, isContactPath } from './contact.js'
 
 const navItems = [
   { label: 'How It Works', href: '#how-it-works' },
@@ -98,9 +98,6 @@ function ContactPage() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <a className="brand-link" href="/"><Brand /></a>
-        <nav className="contact-nav" aria-label="Contact page navigation">
-          <a className="header-cta" href="/">Return to ALBi</a>
-        </nav>
       </header>
       <main id="main-content">
         <section className="contact-page" aria-labelledby="contact-title">
@@ -116,13 +113,6 @@ function ContactPage() {
               <div><dt>Project</dt><dd>{CONTACT_PAGE_COPY.project} · {CONTACT_PAGE_COPY.organization}</dd></div>
               <div><dt>Email</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
             </dl>
-            <div className="contact-actions">
-              <a className="action-button action-primary" href={`mailto:${CONTACT_EMAIL}`}>Email {CONTACT_EMAIL}</a>
-              <a className="action-button action-secondary" href="/">Return to ALBi</a>
-            </div>
-            <p className="contact-canonical">
-              Official contact URL: <a href={CONTACT_URL}>{CONTACT_URL}</a>
-            </p>
           </div>
         </section>
       </main>
