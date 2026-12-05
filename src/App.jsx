@@ -106,7 +106,7 @@ function ContactPage() {
             <h1 id="contact-title">We&apos;re here to help.</h1>
             <p className="contact-lede">
               For questions about ALBi, the news feed, or the ALBi project, contact the publisher
-              directly. This page is public and does not require an account.
+              directly.
             </p>
             <dl className="contact-details">
               <div><dt>Publisher</dt><dd>{CONTACT_PAGE_COPY.publisher}</dd></div>

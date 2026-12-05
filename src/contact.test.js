@@ -32,4 +32,5 @@ test('removes the two requested contact action sections', async () => {
   assert.doesNotMatch(pageSources, /Return to ALBi/)
   assert.doesNotMatch(pageSources, /Email \$\{CONTACT_EMAIL\}/)
   assert.doesNotMatch(pageSources, /Official contact URL/)
+  assert.doesNotMatch(pageSources, /This page is public and does not require an account/)
 })
