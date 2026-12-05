@@ -4,7 +4,7 @@ export const CONTACT_URL = 'https://albatross.fund/contact'
 export const CONTACT_PAGE_COPY = {
   project: 'ALBi',
   organization: 'Albatross Fund',
-  developer: 'WATO Games',
+  publisher: 'The Albatross Fund',
 }
 
 export function isContactPath(pathname) {

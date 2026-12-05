@@ -108,11 +108,11 @@ function ContactPage() {
             <p className="eyebrow">Contact {CONTACT_PAGE_COPY.project}</p>
             <h1 id="contact-title">We&apos;re here to help.</h1>
             <p className="contact-lede">
-              For questions about ALBi, the news feed, or the ALBi project, contact the developer
+              For questions about ALBi, the news feed, or the ALBi project, contact the publisher
               directly. This page is public and does not require an account.
             </p>
             <dl className="contact-details">
-              <div><dt>Developer</dt><dd>{CONTACT_PAGE_COPY.developer}</dd></div>
+              <div><dt>Publisher</dt><dd>{CONTACT_PAGE_COPY.publisher}</dd></div>
               <div><dt>Project</dt><dd>{CONTACT_PAGE_COPY.project} · {CONTACT_PAGE_COPY.organization}</dd></div>
               <div><dt>Email</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
             </dl>
